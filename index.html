@@ -611,8 +611,8 @@ const LEVELS = [
         pool:"q w e r t qw er rt we qt rw et qr q w e r t qw er rt we qt rw et".split(" ") },
       { name:"Y U I O P",       tip:"Primera fila derecha: Y U I O P",   ex:"y u i o p", goal:28, spawn:1300, fall:24, max:4,
         pool:"y u i o p yu io op uy pi yo ui op y u i o p yu io op uy pi yo".split(" ") },
-      { name:"Fila completa",   tip:"Toda la primera fila: Q W E R T Y U I O P", ex:"que rio pie", goal:36, spawn:1400, fall:26, max:4,
-        pool:"que rio pie rey tio oye peor toro tuyo puro tipo euro que rio pie rey tio oye peor toro".split(" ") },
+      { name:"Fila completa",   tip:"Toda la primera fila: Q W E R T Y U I O P", ex:"que río pie", goal:36, spawn:1400, fall:26, max:4,
+        pool:"que río pie rey tío oye peor toro tuyo puro tipo euro que río pie rey tío oye peor toro".split(" ") },
     ]},
   { id:3, name:"Oraciones simples", icon:"📝",
     subs:[
@@ -627,8 +627,8 @@ const LEVELS = [
     subs:[
       { name:"Colores y formas",tip:"Describe lo que ves — práctica descriptiva", ex:"es rojo · es grande", goal:40, spawn:1500, fall:28, max:5,
         pool:"es rojo es azul es redondo es cuadrado es grande es pequeño es hermoso es rojo es azul es redondo es cuadrado".split(" ") },
-      { name:"Actividades",     tip:"Escribe sobre lo que haces cada día", ex:"juego futbol · estudio matematica", goal:44, spawn:1600, fall:30, max:5,
-        pool:"juego futbol estudio matematica como fruta bebo agua duermo en mi cama leo libros juego futbol estudio matematica".split(" ") },
+      { name:"Actividades",     tip:"Escribe sobre lo que haces cada día", ex:"juego fútbol · estudio matemática", goal:44, spawn:1600, fall:30, max:5,
+        pool:"juego fútbol estudio matemática como fruta bebo agua duermo en mi cama leo libros juego fútbol estudio matemática".split(" ") },
       { name:"El mundo", tip:"Describe lugares y personas — mejora tu vocabulario", ex:"el maestro · la escuela", goal:48, spawn:1700, fall:32, max:5,
         pool:("el maestro enseña la escuela es grande el parque es bonito mis amigos son geniales la naturaleza es hermosa el maestro enseña la escuela es grande").split(" ") },
     ]},
@@ -636,10 +636,10 @@ const LEVELS = [
     subs:[
       { name:"Narrativa básica", tip:"Escribe pequeñas historias sobre ti", ex:"cada mañana · voy al colegio", goal:52, spawn:1700, fall:34, max:5,
         pool:("cada mañana voy al colegio estudio con mis amigos después juego en el parque luego vuelvo a casa y hago tareas cada mañana voy al colegio").split(" ") },
-      { name:"Aventuras",       tip:"Narra una pequeña aventura imaginaria", ex:"una vez · encontre un tesoro", goal:56, spawn:1800, fall:36, max:5,
-        pool:("una vez encontre un tesoro en el jardín era una caja dorada llena de monedas brillantes estaba muy feliz una vez encontre un tesoro en el jardín").split(" ") },
+      { name:"Aventuras",       tip:"Narra una pequeña aventura imaginaria", ex:"una vez · encontré un tesoro", goal:56, spawn:1800, fall:36, max:5,
+        pool:("una vez encontré un tesoro en el jardín era una caja dorada llena de monedas brillantes estaba muy feliz una vez encontré un tesoro en el jardín").split(" ") },
       { name:"Reto final",      tip:"Escribe un texto largo y coherente — ¡eres un escritor!", ex:"mi isla de lanzarote", goal:64, spawn:2000, fall:40, max:5,
-        pool:("yo vivo en una isla hermosa llamada lanzarote el volcan es muy grande la lava brilla bajo el sol los volcanes son increibles la gente de aqui es muy amable me encanta mi isla yo vivo en una isla hermosa".split(" ")) },
+        pool:("yo vivo en una isla hermosa llamada lanzarote el volcán es muy grande la lava brilla bajo el sol los volcanes son increíbles la gente de aquí es muy amable me encanta mi isla yo vivo en una isla hermosa".split(" ")) },
     ]},
   { id:6, name:"Narraciones", icon:"📖",
     subs:[
@@ -2179,7 +2179,7 @@ function updateHUD(){
     _("hud-level").textContent="✍️";
   }
   _("hud-score").textContent=gs.score;
-  _("hud-xp").textContent=`⭐${S.totalXp}`+(isPremium()?" ⚡":"");
+  _("hud-xp").textContent=`⭐${S.xp}`+(isPremium()?" ⚡":"");
 }
 
 // XP en el menú principal: pulsarlo lleva a la tienda. Se resalta cuando ya llega para comprar algo.
@@ -2506,16 +2506,14 @@ function buildCollection(){
   if(isPremium()){
     const left=Math.ceil((S.premiumUntil-Date.now())/3600000);
     pp.innerHTML=`<div class="premium-active">⚡ Premium activo · ${left}h restantes</div>
-      <ul class="premium-list"><li>XP x1.5 por partida</li><li>Sin anuncios</li></ul>`;
+      <ul class="premium-list"><li>XP x1.5 durante 24 horas</li></ul>`;
   } else {
     pp.innerHTML=`
       <div class="premium-box">
         <h2>⚡ Premium 24h</h2>
-        <p style="font-size:13px;color:var(--muted);font-weight:700">Gana una racha de 7 días y desblócalo gratis, ¡o actívalo con XP!</p>
+        <p style="font-size:13px;color:var(--muted);font-weight:700">Gana una racha de 7 días y desbloquéalo gratis, ¡o actívalo con XP!</p>
         <ul class="premium-list">
-          <li>XP x1.5 en cada partida</li>
-          <li>Sin anuncios</li>
-          <li>Multiplicador de puntos</li>
+          <li>XP x1.5 durante 24 horas</li>
         </ul>
         <button class="btn pur" id="btn-buy-premium" style="font-size:16px;padding:10px 28px">Activar · 300 XP</button>
       </div>`;
@@ -2795,7 +2793,7 @@ function updateMenuStreak(){
 // ============================================================
 // INIT
 // ============================================================
-const APP_BUILD="1.2.6"; // sube con cada tanda de cambios: permite saber qué versión está viendo el jugador
+const APP_BUILD="1.2.7"; // sube con cada tanda de cambios: permite saber qué versión está viendo el jugador
 _("build-id").textContent="v"+APP_BUILD+(IS_NATIVE?" · Android":" · web");
 loadSave();
 if(S.firstTime) showTutorial(1); // el tutorial existía pero nunca se mostraba
